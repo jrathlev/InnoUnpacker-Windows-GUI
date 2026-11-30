@@ -6,23 +6,23 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: InnoUnpack\n"
-"POT-Creation-Date: 2026-05-22 14:30+0200\n"
-"PO-Revision-Date: 2026-05-22 14:30+0200\n"
+"POT-Creation-Date: 2026-11-29 12:47+0100\n"
+"PO-Revision-Date: 2026-11-29 12:47+0100\n"
 "Last-Translator: J. Rathlev <kontakt@rathlev-home.de>\n"
 "Language-Team: J. Rathlev <info(a)rathlev-home.de>\n"
 "Language: de\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: GgtTranslate 4.0.2\n"
+"X-Generator: GgtTranslate 4.0.5\n"
 "X-Poedit-SourceCharset: ISO-8859-1\n"
 
 #. MainForm.Caption
 #: UnpackMain.dfm:4
 #. UseFilelist:=ReadBool(CfgSekt,iniFileList,false);
-#: UnpackMain.pas:320
-#: UnpackMain.pas:423
-#: UnpackMain.pas:839
+#: UnpackMain.pas:323
+#: UnpackMain.pas:435
+#: UnpackMain.pas:855
 msgid "Inspect and unpack InnoSetup files"
 msgstr "Überprüfen und Entpacken von InnoSetup-Dateien"
 
@@ -44,7 +44,7 @@ msgstr "Programm beenden"
 #. MainForm.pnTop.bbList.Hint
 #: UnpackMain.dfm:239
 msgid "Show list of all contained files"
-msgstr "Liste aller enthaltenen Dateienanzeigen"
+msgstr "Liste aller enthaltenen Dateien anzeigen"
 
 #. MainForm.pnTop.bbList.Caption
 #: UnpackMain.dfm:241
@@ -63,7 +63,7 @@ msgstr "Setup überprüfen"
 
 #. MainForm.pnTop.bbFile.Hint
 #: UnpackMain.dfm:612
-#: UnpackMain.pas:529
+#: UnpackMain.pas:541
 msgid "Select InnoSetup archive"
 msgstr "InnoSetup-Archiv auswählen"
 
@@ -152,7 +152,7 @@ msgstr "Datei-Filter bearbeiten"
 
 #. MainForm.pnExtract.bbDir.Hint
 #: UnpackMain.dfm:1465
-#: UnpackMain.pas:601
+#: UnpackMain.pas:613
 msgid "Select directory for extracted files"
 msgstr "Verzeichnis für zu extrahierende Dateien"
 
@@ -252,9 +252,9 @@ msgid "About the program"
 msgstr "Über das Programm"
 
 #. Programmer's name for it: rsInfo
-#: UnpackMain.pas:224
+#: UnpackMain.pas:227
 msgid "Command line options: [<name>] [options]\n"
-"\t<name>\t\t: name of setup file to be unpacked\n"
+"\t<name>\t: name of setup file to be unpacked\n"
 "\t/d:<ddir>\t: destination directory for unpacked files\n"
 "\t/f:<filter>\t: file filter\n"
 "\t/e:<pwd>\t: encryption password\n"
@@ -266,7 +266,7 @@ msgid "Command line options: [<name>] [options]\n"
 "\t/p\t\t: run as portable program\n"
 "\t/k\t\t: run in dark mode"
 msgstr "Befehlszeilenoptionen: [<name>] [Optionen]\n"
-"\t<name>\t\t: Name der zu entpackenden Setup-Datei\n"
+"\t<name>\t: Name der zu entpackenden Setup-Datei\n"
 "\t/d:<ddir>\t: Zielverzeichnis für entpackte Dateien\n"
 "\t/f:<filter>\t: Dateifilter\n"
 "\t/e:<pwd>\t: Kennwort für die Verschlüsselung\n"
@@ -278,105 +278,105 @@ msgstr "Befehlszeilenoptionen: [<name>] [Optionen]\n"
 "\t/p\t\t: als portables Programm starten\n"
 "\t/k\t\t: im dunklen Modus starten"
 
-#: UnpackMain.pas:326
+#: UnpackMain.pas:329
 msgid "Selected files"
 msgstr "Ausgewählte Dateien"
 
-#: UnpackMain.pas:435
+#: UnpackMain.pas:447
 msgid "Version"
 msgstr "Version"
 
 #. GetFileVersionAsNumber(UnpProg,UnpVers);
-#: UnpackMain.pas:442
+#: UnpackMain.pas:454
 msgid "Unknown unpacker"
 msgstr "Unbekannter Entpacker"
 
-#: UnpackMain.pas:475
+#: UnpackMain.pas:487
 msgid "This application only allows dropping of exe "
 "files!"
 msgstr "Diese Anwendung akzeptiert nur Exe-Dateien!"
 
-#: UnpackMain.pas:494
-#: UnpackMain.pas:528
+#: UnpackMain.pas:506
+#: UnpackMain.pas:540
 msgid "Programs|*.exe|All files|*.*"
 msgstr "Programme|*.exe|alle Dateien|*.*"
 
-#: UnpackMain.pas:495
+#: UnpackMain.pas:507
 msgid "Search for \"innounp.exe\""
 msgstr "Suche nach \"innounp.exe\""
 
-#: UnpackMain.pas:592
+#: UnpackMain.pas:604
 msgid "Filename: "
 msgstr "Dateiname: "
 
-#: UnpackMain.pas:619
+#: UnpackMain.pas:708
 msgid "Extract files matching:"
 msgstr "Dateien extrahieren passend zu:"
 
 #. Select files to be extracted
-#: UnpackMain.pas:681
+#: UnpackMain.pas:721
 msgid "To use this feature at least version 2.65.4 of \"innounp\" is "
 "required!"
 msgstr "Um diese Funktion nutzen zu können, ist mindestens die Version 2.65.4 "
 "von „innounp“ erforderlich!"
 
-#: UnpackMain.pas:700
-#: UnpackMain.pas:994
+#: UnpackMain.pas:740
+#: UnpackMain.pas:1010
 #. Read output from the child process, and write to parent's STDOUT.
-#: UnpackMain.pas:1097
+#: UnpackMain.pas:1113
 msgid "Error: "
 msgstr "Fehler: "
 
-#: UnpackMain.pas:704
+#: UnpackMain.pas:744
 msgid "Select files to be extracted"
 msgstr "Zu extrahierende Dateien auswählen"
 
-#: UnpackMain.pas:773
+#: UnpackMain.pas:789
 msgid "Extract files from setup ..."
 msgstr "Dateien aus dem Setup extrahieren ..."
 
-#: UnpackMain.pas:774
+#: UnpackMain.pas:790
 msgid "Destination directory: "
 msgstr "Zielverzeichnis: "
 
-#: UnpackMain.pas:841
+#: UnpackMain.pas:857
 msgid "e-mail: "
 msgstr "E-Mail: "
 
-#: UnpackMain.pas:842
+#: UnpackMain.pas:858
 msgid "Using: "
 msgstr "Verwendet: "
 
-#: UnpackMain.pas:973
+#: UnpackMain.pas:989
 msgid "Name: "
 msgstr "Name: "
 
-#: UnpackMain.pas:974
+#: UnpackMain.pas:990
 msgid "Version: "
 msgstr "Version: "
 
-#: UnpackMain.pas:975
+#: UnpackMain.pas:991
 msgid "Date: "
 msgstr "Datum: "
 
-#: UnpackMain.pas:976
+#: UnpackMain.pas:992
 msgid "Copyright: "
 msgstr "Copyright: "
 
-#: UnpackMain.pas:977
+#: UnpackMain.pas:993
 msgid "Company: "
 msgstr "Firma: "
 
-#: UnpackMain.pas:978
+#: UnpackMain.pas:994
 msgid "Comment: "
 msgstr "Kommentar: "
 
 #. wait 1 s
-#: UnpackMain.pas:1077
+#: UnpackMain.pas:1093
 msgid "Timeout occured - continue anyway?"
 msgstr "Timeout aufgetreten - trotzdem weitermachen?"
 
-#: UnpackMain.pas:1098
+#: UnpackMain.pas:1114
 msgid "Done"
 msgstr "Fertig"
 

@@ -214,7 +214,7 @@ uses System.IniFiles, System.StrUtils, Winapi.ShellApi, System.UITypes, Vcl.Clip
 { ------------------------------------------------------------------- }
 resourcestring
   rsInfo = 'Command line options: [<name>] [options]'+sLineBreak+
-     #9'<name>'#9#9': name of setup file to be unpacked'+sLineBreak+
+     #9'<name>'#9': name of setup file to be unpacked'+sLineBreak+
      #9'/d:<ddir>'#9': destination directory for unpacked files'+sLineBreak+
      #9'/f:<filter>'#9': file filter'+sLineBreak+
      #9'/e:<pwd>'#9': encryption password'+sLineBreak+
@@ -569,7 +569,10 @@ begin
 
 procedure TMainForm.cxEncryptedClick(Sender: TObject);
 begin
-  edPassword.Visible:=cxEncrypted.Checked;
+  with edPassword do begin
+    Visible:=cxEncrypted.Checked;
+    if Visible then SetFocus;
+    end;
   end;
 
 procedure TMainForm.edPasswordKeyDown(Sender: TObject; var Key: Word;

@@ -5,6 +5,24 @@ Windows Unpacker GUI for Inno setup files
 Revision history:
 -----------------
 
+2.2.15 (2026-11-29)
+--------------------
+  - Update of "innounp.exe" to 2.72.0
+  - Fixed: display of info about dialog
+
+2.2.14 (2026-11-18)
+--------------------
+  - Improvement: scaling of icons on high resolution screens
+  - Update of "innounp.exe" to 2.71.4
+
+2.2.13 (2026-10-11)
+--------------------
+  - Fixed: Extraction filter
+
+2.2.12 (2026-07-15)
+--------------------
+  - Update of "innounp.exe" to 2.70.1
+
 2.2.11 (2026-07-13)
 --------------------
   - Update of "innounp.exe" to 2.67.11

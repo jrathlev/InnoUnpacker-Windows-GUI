@@ -72,11 +72,13 @@ Name: "fileassoc"; Description: "{cm:DescContext}"; GroupDescription: "{cm:FileA
 
 [Registry]
 Root: HKA; Subkey: "SOFTWARE\Classes\exefile\shell\InnoUnpack"; ValueType: string; ValueName: ""; ValueData: "{cm:InnoUnpack}"; Tasks: fileassoc; Flags: uninsdeletekey
+Root: HKA; Subkey: "SOFTWARE\Classes\exefile\shell\InnoUnpack"; ValueType: string; ValueName: "Icon"; ValueData: """{app}\InnoUnpack.exe"""; Tasks: fileassoc; Flags: uninsdeletekey
 Root: HKA; Subkey: "SOFTWARE\Classes\exefile\shell\InnoUnpack\Command"; ValueType: string; ValueName: ""; ValueData: """{app}\InnoUnpack.exe"" ""%1"""; Tasks: fileassoc; Flags: uninsdeletekey
 
 [Files]
 Source: "..\Release\Win32\InnoUnpack.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace
 Source: "..\innounp-2\Release\innounp.exe"; DestDir: "{app}"; Flags: ignoreversion restartreplace
+Source: "..\innounp-2\Release\isunzstd.dll"; DestDir: "{app}"; Flags: ignoreversion restartreplace
 Source: "..\innounp-2\docs\innounp.htm"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\innounp-2\docs\innounp.css"; DestDir: "{app}"; Flags: ignoreversion
 ;Source: "..\Release\Win32\locale\*.mo"; DestDir: "{app}\locale"; Flags: recursesubdirs ignoreversion restartreplace
@@ -91,7 +93,7 @@ Source: "..\inno-unpacker-u-2.ico"; DestDir: "{app}"; Flags: ignoreversion
 [Icons]
 Name: "{group}\{#ProgramName}"; Filename: "{app}\InnoUnpack.exe"
 Name: "{group}\{cm:UninstallProgram,{#ProgramName}}"; Filename: "{uninstallexe}"; IconFilename: "{app}\inno-unpacker-u-2.ico"
-Name: "{commondesktop}\{#ProgramName}"; Filename: "{app}\InnoUnpack.exe"; Tasks: desktopicon
+Name: "{autodesktop}\{#ProgramName}"; Filename: "{app}\InnoUnpack.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\InnoUnpack.exe"; Description: "{cm:LaunchProgram,{#ProgramName}}"; Flags: nowait postinstall runasoriginaluser
