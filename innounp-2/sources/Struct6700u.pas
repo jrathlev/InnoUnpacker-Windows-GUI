@@ -9,7 +9,7 @@ unit Struct6700u;
   Various records and other types that are shared by the ISCmplr, Setup,
   SetupLdr, and Uninst projects
 
-      modified for "innounp" and compilation with Delphi 10 by J. Rathlev, Jan. 2026
+  modified for "innounp" and compilation with Delphi 10 by J. Rathlev, Jan. 2026
 }
 
 interface

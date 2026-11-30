@@ -52,10 +52,10 @@ type
     procedure DestroyHeap;
     procedure DoRead(var Buffer: Pointer; var BufferSize: Cardinal);
     procedure ProcessHeader;
+    procedure DoDecompressInto(var Buffer; Count: cardinal); override;
+    procedure DoReset; override;
   public
     destructor Destroy; override;
-    procedure DecompressInto(var Buffer; Count: Longint); override;
-    procedure Reset; override;
   end;
 
 implementation
@@ -176,7 +176,7 @@ begin
   FHeaderProcessed := True;
 end;
 
-procedure TLZMA1SmallDecompressor.DecompressInto(var Buffer; Count: Longint);
+procedure TLZMA1SmallDecompressor.DoDecompressInto(var Buffer; Count: cardinal);
 var
   CallbackData: TLZMADecompressorCallbackData;
   Code: Integer;
@@ -198,7 +198,7 @@ begin
     LZMADataError(6);
 end;
 
-procedure TLZMA1SmallDecompressor.Reset;
+procedure TLZMA1SmallDecompressor.DoReset;
 begin
   FHeaderProcessed := False;
   FReachedEnd := False;

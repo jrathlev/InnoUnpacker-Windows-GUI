@@ -85,11 +85,11 @@ type
     FStrm: TZStreamRec;
     FReachedEnd: Boolean;
     FBuffer: array[0..65535] of Byte;
+    procedure DoDecompressInto(var Buffer; Count: cardinal); override;
+    procedure DoReset; override;
   public
     constructor Create(AReadProc: TDecompressorReadProc); override;
     destructor Destroy; override;
-    procedure DecompressInto(var Buffer; Count: Longint); override;
-    procedure Reset; override;
   end;
 
 (*procedure DeflateBlockWriteBegin(var F: File; const CompressionLevel: TCompressionLevel;
@@ -906,7 +906,7 @@ begin
   inherited Destroy;
 end;
 
-procedure TZDecompressor.DecompressInto(var Buffer; Count: Longint);
+procedure TZDecompressor.DoDecompressInto(var Buffer; Count: cardinal);
 begin
   FStrm.next_out := @Buffer;
   FStrm.avail_out := Count;
@@ -926,7 +926,7 @@ begin
   end;
 end;
 
-procedure TZDecompressor.Reset;
+procedure TZDecompressor.DoReset;
 begin
   FStrm.next_in := @FBuffer;
   FStrm.avail_in := 0;

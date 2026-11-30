@@ -650,6 +650,9 @@ begin
       {$IF DEFVER>=5309}
       cmLZMA2:                  CompressMethod:=MyTypes.cmLZMA2;
       {$IFEND}
+      {$IF DEFVER>=7200}
+      cmZstd:                  CompressMethod:=MyTypes.cmZstd;
+      {$IFEND}
     end;
 {$ELSEIF DEFVER >= 2017}
     if shBzipUsed in osh.Options then CompressMethod:=MyTypes.cmBzip
@@ -717,7 +720,9 @@ begin
 {$IF DEFVER>=3004}
     case osh.PrivilegesRequired of
       prNone:       PrivilegesRequired := MyTypes.prNone;
+      {$IF DEFVER<7200}
       prPowerUser:  PrivilegesRequired := MyTypes.prPowerUser;
+      {$IFEND}
       prAdmin:      PrivilegesRequired := MyTypes.prAdmin;
       {$IF DEFVER>=5307}
       prLowest:     PrivilegesRequired := MyTypes.prLowest;

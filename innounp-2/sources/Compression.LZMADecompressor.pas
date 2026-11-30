@@ -8,6 +8,8 @@ unit Compression.LZMADecompressor;
 
   Interface to the LZMA/LZMA2 SDK decompression OBJs in
   Compression.LZMADecompressor\Lzma2Decode, used by Setup.
+
+  modified for "innounp" and compilation with Delphi 10 by J. Rathlev, Nov. 2026
 }
 
 interface
@@ -28,10 +30,10 @@ type
       var SrcLen: Cardinal; var Status: Integer): Integer; virtual; abstract;
     procedure FreeDecoder; virtual; abstract;
     procedure ProcessHeader; virtual; abstract;
+    procedure DoDecompressInto(var Buffer; Count: cardinal); override;
+    procedure DoReset; override;
   public
     destructor Destroy; override;
-    procedure DecompressInto(var Buffer; Count: Longint); override;
-    procedure Reset; override;
   end;
 
   { Internally-used records }
@@ -159,10 +161,10 @@ begin
   inherited;
 end;
 
-procedure TLZMACustomDecompressor.DecompressInto(var Buffer; Count: Longint);
+procedure TLZMACustomDecompressor.DoDecompressInto(var Buffer; Count: cardinal);
 var
   NextOut: ^Byte;
-  AvailOut: Longint;
+  AvailOut: cardinal;
   OutBytes, InBytes: Cardinal;
   Code: TLZMASRes;
   DecodeStatus: Integer;
@@ -206,7 +208,7 @@ begin
   end;
 end;
 
-procedure TLZMACustomDecompressor.Reset;
+procedure TLZMACustomDecompressor.DoReset;
 begin
   FHeaderProcessed := False;
   FReachedEnd := False;

@@ -24,14 +24,14 @@ type
   TBZFree = procedure(AppData, Block: Pointer); stdcall;
   TBZStreamRec = record
     next_in: PChar;
-    avail_in: Integer;
-    total_in: Integer;
-    total_in_hi: Integer;
+    avail_in: cardinal;
+    total_in: cardinal;
+    total_in_hi: cardinal;
 
     next_out: PChar;
-    avail_out: Integer;
-    total_out: Integer;
-    total_out_hi: Integer;
+    avail_out: cardinal;
+    total_out: cardinal;
+    total_out_hi: cardinal;
 
     State: Pointer;
 
@@ -48,11 +48,11 @@ type
     FBuffer: array[0..65535] of Byte;
     FHeapBase, FHeapNextFree: Pointer;
     function Malloc(Bytes: Cardinal): Pointer;
+    procedure DoDecompressInto(var Buffer; Count: cardinal); override;
+    procedure DoReset; override;
   public
     constructor Create(AReadProc: TDecompressorReadProc); override;
     destructor Destroy; override;
-    procedure DecompressInto(var Buffer; Count: Longint); override;
-    procedure Reset; override;
   end;
 
   function BZ2_bzDecompressInit(var strm: TBZStreamRec;
@@ -257,7 +257,7 @@ begin
   end;
 end;
 
-procedure TBZDecompressor.DecompressInto(var Buffer; Count: Longint);
+procedure TBZDecompressor.DoDecompressInto(var Buffer; Count: cardinal);
 begin
   FStrm.next_out := @Buffer;
   FStrm.avail_out := Count;
@@ -280,7 +280,7 @@ begin
   end;
 end;
 
-procedure TBZDecompressor.Reset;
+procedure TBZDecompressor.DoReset;
 begin
   FStrm.next_in := @FBuffer;
   FStrm.avail_in := 0;

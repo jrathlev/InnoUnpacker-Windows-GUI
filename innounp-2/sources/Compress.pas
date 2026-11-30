@@ -1,14 +1,15 @@
 unit Compress;
 
-{
+{ contains parts of unit issrc/Projects/Compression.Base
+
   Inno Setup
-  Copyright (C) 1997-2004 Jordan Russell
+  Copyright (C) 1997-2026 Jordan Russell
   Portions by Martijn Laan
   For conditions of distribution and use, see LICENSE.TXT.
 
-  Abstract compression classes, and some generic compression-related functions
+  Abstract decompression classes, and some generic compression-related functions
 
-  $jrsoftware: issrc/Projects/Compress.pas,v 1.6 2004/02/28 02:16:16 jr Exp $
+  modified for "innounp" and compilation with Delphi 10 by J. Rathlev, Nov. 2026
 }
 
 interface
@@ -32,17 +33,19 @@ type
     FReadProc: TDecompressorReadProc;
   protected
     property ReadProc: TDecompressorReadProc read FReadProc;
+    procedure DoDecompressInto(var Buffer; Count: cardinal); virtual; abstract;
+    procedure DoReset; virtual; abstract;
   public
     constructor Create(AReadProc: TDecompressorReadProc); virtual;
-    procedure DecompressInto(var Buffer; Count: Longint); virtual; abstract;
-    procedure Reset; virtual; abstract;
+    procedure DecompressInto(var Buffer; Count: Cardinal);
+    procedure Reset;
   end;
 
   TStoredDecompressor = class(TCustomDecompressor)
-  public
-    procedure DecompressInto(var Buffer; Count: Longint); override;
-    procedure Reset; override;
-  end;
+  protected
+    procedure DoDecompressInto(var Buffer; Count: cardinal); override;
+    procedure DoReset; override;
+    end;
 
   TAbstractBlockReader = class
   public
@@ -152,12 +155,22 @@ begin
   FReadProc := AReadProc;
 end;
 
+procedure TCustomDecompressor.DecompressInto(var Buffer; Count: Cardinal);
+begin
+  DoDecompressInto(Buffer, Count);
+end;
+
+procedure TCustomDecompressor.Reset;
+begin
+  DoReset;
+end;
+
 { TStoredDecompressor }
 
-procedure TStoredDecompressor.DecompressInto(var Buffer; Count: Longint);
+procedure TStoredDecompressor.DoDecompressInto(var Buffer; Count: cardinal);
 var
   P: ^Byte;
-  NumRead: Longint;
+  NumRead: cardinal;
 begin
   P := @Buffer;
   while Count > 0 do begin
@@ -169,7 +182,7 @@ begin
   end;
 end;
 
-procedure TStoredDecompressor.Reset;
+procedure TStoredDecompressor.DoReset;
 begin
 end;
 
@@ -291,7 +304,7 @@ end;
 procedure TCompressedBlockReader.Read(var Buffer; Count: Cardinal);
 begin
   if Assigned(FDecompressor) then
-    FDecompressor.DecompressInto(Buffer, Count)
+    FDecompressor.DoDecompressInto(Buffer, Count)
   else begin
     { Not compressed -- call DecompressorReadProc directly }
     if Cardinal(DecompressorReadProc(Buffer, Count)) <> Count then

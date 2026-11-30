@@ -1,3 +1,12 @@
+(* This file is part of the innounp package
+   ========================================
+   Copyright (C) 2004-2019 QuickeneR, 2009-2020 Ariman, 2020 - 2026 J. Rathlev
+
+   https://github.com/jrathlev/InnoUnpacker-Windows-GUI
+
+   last modified: November 2026
+*)
+
 unit MyTypes;
 
 interface
@@ -24,7 +33,7 @@ type
     TableCRCUsed: boolean;
   end;
 
-  TSetupCompressMethod = (cmStored, cmZip, cmBzip, cmLZMA, cmLZMA2);
+  TSetupCompressMethod = (cmStored, cmZip, cmBzip, cmLZMA, cmLZMA2, cmZstd);
   TSetupSalt = array[0..7] of Byte;
   TSetupKDFSalt = array[0..15] of Byte;
   TSetupEncryptionKey = array[0..31] of Byte;
