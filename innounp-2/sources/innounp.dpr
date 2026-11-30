@@ -1,13 +1,12 @@
 (* innounp, the Inno Setup Unpacker
-   Version 2.71
-     Supports Inno Setup versions 2.0.7 through 7.1
+   Version 2.72
+     Supports Inno Setup versions 2.0.7 through 7.2
 
    based on:
-     Version 0.50
-     from
-     https://sourceforge.net/projects/innounp/
+     Version 0.50  Copyright (C) 2004-2019 QuickeneR, 2009-2020 Ariman,
+     from: https://sourceforge.net/projects/innounp/
 
-   J. Rathlev (kontakt(a)rathlev-home.de), 2020 - 2026
+   Copyright (C) J. Rathlev (kontakt(a)rathlev-home.de), 2020 - 2026
 
    changes required to compile innounp under Delphi 10 (Version 1.63 - August 2022):
    - Compiler conditional symbol UNICODE renamed to ISUNICODE
@@ -51,9 +50,11 @@
            2.65 - August 2025   : support for Inno Setup 6.5
            2.66 - November 2025 : support for Inno Setup 6.6
            2.67 - January 2026  : support for Inno Setup 6.7
-           2.71 - August 2026   : support for Inno Setup 7.1         
+           2.71 - August 2026   : support for Inno Setup 7.1
+           2.72 - November 2026 : support for Inno Setup 7.2 (Zstd compression)
 
-   last modified: August 2026
+   Detailed overview of all changes: innounp-cl.txt
+   last modified: November 2026
 *)
 
 program innounp;
@@ -88,6 +89,7 @@ uses
   bzlib in 'bzlib.pas',
   Compression.LZMADecompressor in 'Compression.LZMADecompressor.pas',
   Compression.LZMA1SmallDecompressor in 'Compression.LZMA1SmallDecompressor.pas',
+  Compression.ZstdDecompressor in 'Compression.ZstdDecompressor.pas',
   Compress in 'Compress.pas',
   Compress67 in 'Compress67.pas',
   RebuildScript in 'RebuildScript.pas',
@@ -260,13 +262,13 @@ begin
 
       IsCompatible:=IsCompatibleVersion(TestID, VerObject);
       if AttemptUnpackUnknown and IsUnknownVersion and IsCompatible then begin
-        WriteNormalText(ExtSp('=> Signature detected:',TextAlign),TestID);
-        WriteNormalLine('This is not directly supported, but i''ll try to unpack it as version ',IntToStr(VerObject.VerSupported));
+        WriteNormalLine(ExtSp('=> Signature detected:',TextAlign),TestID);
+        WriteErrorLine(ExtSp('Warning:',TextAlign),' *** This version is not directly supported, but an attempt is made to unpack it as version '+IntToStr(VerObject.VerSupported));
       end;
       if not IsCompatible then begin
         if not SetupLdrMode then SetupCorruptError;
         WriteNormalLine(ExtSp('=> Signature detected:',TextAlign),TestID);
-        WriteErrorLine(' *** This is not a supported version');
+        WriteErrorLine(ExtSp('Error',TextAlign),' *** This is not a supported version');
         raise EFatalError.Create('1');
       end else if IsVersionSuspicious(Ver) then
         WriteNormalLine(ExtSp('Inno Setup Version specified:',TextAlign),VersionToString(Ver))
@@ -331,7 +333,13 @@ begin
   end;
 end;
 
-procedure AbortInit(const Msg: TSetupMessageID);
+procedure AbortInit(const sMsg: string); overload;
+begin
+  WriteErrorLine(sMsg);
+  Abort;
+  end;
+
+procedure AbortInit(const Msg: TSetupMessageID); overload;
 begin
   WriteFormatLine('Critical error: ',SetupMessages[Msg],clRed,clBlue);
 //  MsgBox(SetupMessages[Msg], '', mbCriticalError, MB_OK);
@@ -885,8 +893,17 @@ var
   ck : TSetupEncryptionKey;
 const
   DecompClasses: array[TSetupCompressMethod] of TCustomDecompressorClass =
-    (TStoredDecompressor, TZDecompressor, TBZDecompressor, TLZMA1Decompressor, TLZMA2Decompressor);
+    (TStoredDecompressor, TZDecompressor, TBZDecompressor, TLZMA1Decompressor, TLZMA2Decompressor, TZstdDecompressor);
 begin
+  if (Ver >= 7200) and (SetupHeader.CompressMethod=cmZstd) then begin  // load DLL
+    DecompressorDLLHandle := SafeLoadLibrary(ZstrDllName, SEM_NOOPENFILEERRORBOX);
+    if DecompressorDLLHandle >0 then begin
+      if not ZstdInitDecompressFunctions(DecompressorDLLHandle) then
+        AbortInit('Initialization of Zstd compression failed!');
+      end
+    else AbortInit(Format('Failed to load DLL "%s"!', [ZstrDllName]));
+    end;
+
   if (Ver <= 4000) then
     Result := TFileExtractor4000.Create(TZDecompressor)
   else if (Ver < 6400) then
@@ -949,6 +966,7 @@ begin
     end;  //for
   finally
     FileExtractor.Free;
+    if DecompressorDLLHandle <> 0 then FreeLibrary(DecompressorDLLHandle);
   end;
 end;
 
@@ -1251,7 +1269,7 @@ begin
                 if TimeStampsInUTC then FileTimeToLocalFileTime(loc^.TimeStamp, TimeStamp)
                 else TimeStamp:=loc^.TimeStamp;
                 FileTimeToSystemTime(TimeStamp, systime);
-                str(loc^.OriginalSize:10,s);
+                s:=Format('%10u',[loc^.OriginalSize]);
                 WriteNormalLine(s+'  '+ExtSp(DateTimeString(SystemTimeToDateTime(systime)),19)+
                   '  ',ApplyCodepage(SourceFileName));
               end;

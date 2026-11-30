@@ -1,9 +1,13 @@
 Inno Setup Unpacker
 ===================
-(c) 2004-2019 QuickeneR, 2009-2020 Ariman, 2020 - 2026 J. Rathlev
+(c) 2004-2019 QuickeneR, 2009-2020 Ariman, 2020-2026 J. Rathlev
 
 Revision history:
 -----------------
+
+2.72.0 (2026-11-29)
+------
+  - Added: support for IS up to 7.2.0 (x86 and x64)  - Zstd compresion
 
 2.71.4 (2026-11-18)
 ------

@@ -1,3 +1,12 @@
+(* This file is part of the innounp package
+   ========================================
+   Copyright (C) 2004-2019 QuickeneR, 2009-2020 Ariman, 2020 - 2026 J. Rathlev
+
+   https://github.com/jrathlev/InnoUnpacker-Windows-GUI
+
+   last modified: November 2026
+*)
+
 unit RebuildScript;
 
 interface
@@ -181,6 +190,7 @@ begin
     cmBzip: Result:='bzip2';
     cmLZMA: Result:='lzma';
     cmLZMA2: Result:='lzma2';
+    cmZstd: Result:='zstd';
   end;
 end;
 
@@ -980,8 +990,8 @@ var
   function OptStr(Opt: TMySetupIconOption): AnsiString;
   begin
     case Opt of
-      ioUninsNeverUninstall      : Result:='uninsneveruninstall';
       ioCreateOnlyIfFileExists   : Result:='createonlyiffileexists';
+      ioUninsNeverUninstall      : Result:='uninsneveruninstall';
       ioUseAppPaths              : Result:='useapppaths';
     else Result:='';
     end;
@@ -1027,10 +1037,10 @@ procedure TScriptBuilder.PrintDirEntry(const de: TSetupDirEntry);
   function OptStr(Opt: TSetupDirOption): AnsiString;
   begin
     case Opt of
-      doUninsNeverUninstall      : Result:='uninsneveruninstall';
       doDeleteAfterInstall       : Result:='deleteafterinstall';
-      doUninsAlwaysUninstall     : Result:='uninsalwaysuninstall';
       doSetNTFSCompression       : Result:='setntfscomptression';
+      doUninsAlwaysUninstall     : Result:='uninsalwaysuninstall';
+      doUninsNeverUninstall      : Result:='uninsneveruninstall';
       doUnsetNTFSCompression     : Result:='unsetntfscomptression';
     else Result:='';
     end;
